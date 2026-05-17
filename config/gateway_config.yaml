@@ -1,0 +1,43 @@
+gateway:
+  injection_block_threshold: 0.75
+  injection_warn_threshold: 0.45
+  pii_policy: mask
+  strict_injection_block: true
+  log_latency: true
+ 
+detectors:
+  rule_weight: 1.0
+  semantic_weight: 1.0
+  overlap_bonus: 0.10
+  semantic_threshold: 0.30
+ 
+presidio:
+  min_confidence: 0.55
+  entities:
+    - PHONE_NUMBER
+    - EMAIL_ADDRESS
+    - PERSON
+    - LOCATION
+    - CREDIT_CARD
+    - IBAN_CODE
+    - NRP
+    - DATE_TIME
+    - MEDICAL_LICENSE
+    - URL
+    - CUSTOM_API_KEY
+    - CUSTOM_INTERNAL_ID
+    - CUSTOM_CNIC
+ 
+  composite_pairs:
+    - [PERSON, EMAIL_ADDRESS]
+    - [PERSON, PHONE_NUMBER]
+    - [CREDIT_CARD, PERSON]
+    - [CUSTOM_API_KEY, EMAIL_ADDRESS]
+ 
+policy:
+  entity_overrides:
+    CUSTOM_API_KEY: block
+    CREDIT_CARD: block
+    IBAN_CODE: block
+    CUSTOM_CNIC: block
+ 
